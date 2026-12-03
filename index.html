@@ -1,1268 +1,1313 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Alwyn Roy — DevOps Engineer specializing in AWS, Kubernetes, GitOps & FinOps. 3+ years building resilient cloud infrastructure." />
-  <title>Alwyn Roy | DevOps Engineer</title>
+  <title>Alwyn Roy | Cloud Engineer · DevOps Engineer · FinOps Engineer</title>
+  <meta name="description" content="Alwyn Roy — Cloud Engineer, DevOps Engineer, and FinOps Engineer with 3.7+ years of experience across AWS, Oracle Cloud Infrastructure (OCI), Terraform, Docker, Prometheus, Grafana, and cloud cost optimization." />
+  <meta name="keywords" content="Alwyn Roy, Cloud Engineer, DevOps Engineer, FinOps Engineer, AWS, OCI, Oracle Cloud Infrastructure, Terraform, Docker, Prometheus, Grafana, Kerala, India" />
+  <meta name="author" content="Alwyn Roy" />
+  <meta name="robots" content="index, follow" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Open Graph / Social Media Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alwyn Roy | Cloud Engineer · DevOps Engineer · FinOps Engineer" />
+  <meta property="og:description" content="Cloud and Infrastructure Engineer with 3.7+ years of experience in AWS, OCI, Terraform, observability, automation, and FinOps." />
+  <meta property="og:url" content="https://alwyn79.github.io/my-portfolio/" />
+  <meta property="og:site_name" content="Alwyn Roy Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alwyn Roy | Cloud, DevOps & FinOps Engineer" />
+  <meta name="twitter:description" content="Cloud and Infrastructure Engineer specializing in AWS, OCI, automation, monitoring, and cloud cost optimization." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a10'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2300e5c0'%3EAR%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind Config -->
+  <!-- Tailwind CSS CDN (Zero-build GitHub Pages compatible) -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            mono:    ['JetBrains Mono', 'monospace'],
-            body:    ['Manrope', 'sans-serif'],
-          },
-          colors: {
-            bg:       '#060a0f',
-            surface:  '#0b1017',
-            surface2: '#111820',
-            border:   'rgba(255,255,255,0.07)',
-            accent:   '#00e5c0',
-            blue:     '#38bdf8',
-            amber:    '#fbbf24',
-            muted:    '#4a5568',
-          },
-          animation: {
-            'fade-up':    'fadeUp 0.7s ease both',
-            'fade-in':    'fadeIn 0.5s ease both',
-            'pulse-slow': 'pulse 3s ease-in-out infinite',
-            'spin-slow':  'spin 8s linear infinite',
-            'float':      'float 6s ease-in-out infinite',
-            'glow':       'glow 2s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            fadeUp:  { from: { opacity: '0', transform: 'translateY(28px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
-            fadeIn:  { from: { opacity: '0' }, to: { opacity: '1' } },
-            float:   { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
-            glow:    { from: { boxShadow: '0 0 20px rgba(0,229,192,0.2)' }, to: { boxShadow: '0 0 40px rgba(0,229,192,0.5)' } },
-          },
-          backgroundImage: {
-            'grid-pattern': "linear-gradient(rgba(0,229,192,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,192,0.03) 1px, transparent 1px)",
-          },
-          backgroundSize: {
-            'grid': '56px 56px',
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
           }
         }
       }
-    }
+    };
   </script>
 
-  <!-- Custom CSS -->
-  <style>
-/* ── NOISE OVERLAY ── */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #060a0f; }
-::-webkit-scrollbar-thumb { background: #00e5c0; border-radius: 2px; }
-
-/* ── NAVBAR ── */
-#navbar.scrolled {
-  background: rgba(6, 10, 15, 0.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-/* ── HAMBURGER ── */
-.hamburger-icon { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
-.hamburger-icon span { display: block; width: 22px; height: 1.5px; background: white; transition: all 0.3s; }
-.hamburger-icon.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.hamburger-icon.open span:nth-child(2) { opacity: 0; }
-.hamburger-icon.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-/* ── HERO ORBS ── */
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(80px);
-}
-.hero-orb-1 {
-  top: -10%; left: 5%;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(0,229,192,0.07) 0%, transparent 70%);
-  animation: float 8s ease-in-out infinite;
-}
-.hero-orb-2 {
-  top: 40%; right: -8%;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%);
-  animation: float 10s ease-in-out infinite reverse;
-}
-.hero-orb-3 {
-  bottom: 0; left: 40%;
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(251,191,36,0.04) 0%, transparent 70%);
-  animation: float 12s ease-in-out infinite;
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-20px); }
-}
-
-/* ── METRIC CARD hover ── */
-.metric-card {
-  transition: background 0.2s;
-}
-.metric-card:hover { background: rgba(0,229,192,0.03); }
-
-/* ── SECTION HELPERS ── */
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #00e5c0;
-  margin-bottom: 0.75rem;
-}
-.section-eyebrow::before {
-  content: '';
-  width: 2rem;
-  height: 1px;
-  background: #00e5c0;
-  flex-shrink: 0;
-}
-.section-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.9rem, 4vw, 3.2rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin-bottom: 3rem;
-}
-
-/* ── REVEAL ANIMATION ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── ABOUT CARDS ── */
-.info-chip {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.6);
-  padding: 0.35rem 0.85rem;
-  border-radius: 2px;
-}
-.about-card {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 4px;
-  padding: 1.5rem;
-  transition: background 0.2s, border-color 0.2s;
-}
-.about-card:hover {
-  background: rgba(0,229,192,0.04);
-  border-color: rgba(0,229,192,0.15);
-}
-
-/* ── SKILL GROUPS ── */
-.skill-group {
-  background: #0b1017;
-  padding: 1.75rem;
-  transition: background 0.2s;
-}
-.skill-group:hover { background: #111820; }
-.skill-group-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #00e5c0;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.skill-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.7);
-  padding: 0.28rem 0.65rem;
-  border-radius: 2px;
-  cursor: default;
-  transition: border-color 0.2s, color 0.2s;
-  display: inline-block;
-}
-.skill-tag:hover {
-  border-color: rgba(0,229,192,0.4);
-  color: #00e5c0;
-}
-
-/* ── EXPERIENCE ── */
-.exp-card {
-  background: #0b1017;
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 4px;
-  padding: 2.5rem;
-  position: relative;
-  overflow: hidden;
-}
-.exp-accent-bar {
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px;
-  height: 100%;
-  background: linear-gradient(180deg, #00e5c0, #38bdf8);
-}
-.exp-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.exp-period {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: #4a5568;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  padding: 0.3rem 0.8rem;
-  border-radius: 2px;
-  white-space: nowrap;
-  letter-spacing: 0.05em;
-}
-.kpi-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  border: 1px solid;
-  padding: 0.3rem 0.75rem;
-  border-radius: 2px;
-  letter-spacing: 0.04em;
-}
-.exp-bullet {
-  font-size: 0.9rem;
-  color: rgba(226,232,240,0.7);
-  padding-left: 1.25rem;
-  position: relative;
-  line-height: 1.65;
-}
-.exp-bullet::before {
-  content: '▸';
-  position: absolute;
-  left: 0;
-  color: #00e5c0;
-  font-size: 0.65rem;
-  top: 0.18em;
-}
-.exp-bullet strong { color: rgba(226,232,240,0.95); }
-
-/* ── PROJECTS ── */
-.project-card-featured {
-  border: 1px solid rgba(0,229,192,0.2);
-  background: linear-gradient(135deg, rgba(0,229,192,0.04) 0%, rgba(56,189,248,0.04) 100%);
-  border-radius: 4px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-}
-@media (max-width: 768px) {
-  .project-card-featured { grid-template-columns: 1fr; }
-}
-.project-featured-left { padding: 2.5rem; }
-.project-featured-right {
-  padding: 2rem;
-  border-left: 1px solid rgba(255,255,255,0.06);
-  display: flex;
-  flex-direction: column;
-}
-@media (max-width: 768px) {
-  .project-featured-right { border-left: none; border-top: 1px solid rgba(255,255,255,0.06); }
-}
-.featured-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #fbbf24;
-  background: rgba(251,191,36,0.1);
-  border: 1px solid rgba(251,191,36,0.2);
-  padding: 0.25rem 0.65rem;
-  border-radius: 2px;
-  display: inline-block;
-}
-.arch-box {
-  background: rgba(6,10,15,0.8);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 4px;
-  padding: 1.5rem;
-  flex: 1;
-}
-.arch-pre {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  line-height: 1.9;
-  color: #4a5568;
-  white-space: pre;
-  overflow-x: auto;
-}
-.project-card {
-  background: #0b1017;
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 4px;
-  padding: 1.75rem;
-  transition: border-color 0.25s, transform 0.25s, background 0.25s;
-}
-.project-card:hover {
-  border-color: rgba(0,229,192,0.25);
-  transform: translateY(-3px);
-  background: #111820;
-}
-.project-card-icon {
-  font-size: 1.75rem;
-  margin-bottom: 0.75rem;
-}
-.ps-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #4a5568;
-  margin-bottom: 0.2rem;
-}
-.impact-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.9rem;
-  background: rgba(0,229,192,0.05);
-  border: 1px solid rgba(0,229,192,0.1);
-  border-radius: 2px;
-}
-.proj-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: #4a5568;
-  padding: 0.25rem 0.6rem;
-  border-radius: 2px;
-  display: inline-block;
-}
-.proj-tag-sm {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  color: #4a5568;
-  padding: 0.2rem 0.5rem;
-  border-radius: 2px;
-  display: inline-block;
-}
-
-/* ── CONTACT ── */
-.contact-link-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 1.4rem;
-  background: #0b1017;
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 4px;
-  text-decoration: none;
-  color: white;
-  transition: border-color 0.2s, background 0.2s;
-}
-.contact-link-card:hover {
-  border-color: rgba(0,229,192,0.3);
-  background: #111820;
-}
-.contact-icon {
-  width: 36px;
-  height: 36px;
-  background: rgba(0,229,192,0.1);
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-}
-.avail-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  border: 1px solid rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.5);
-  padding: 0.25rem 0.65rem;
-  border-radius: 2px;
-  display: inline-block;
-}
-
-/* ── CURSOR GLOW ── */
-.cursor-glow {
-  position: fixed;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,229,192,0.04) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  transition: left 0.12s ease, top 0.12s ease;
-}
-
-/* ── NAV ACTIVE ── */
-.nav-link.active { color: #00e5c0 !important; }
-
-/* ── SELECTION ── */
-::selection { background: rgba(0,229,192,0.2); color: white; }
-
-  </style>
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alwyn Roy",
+      "jobTitle": "Cloud Engineer | DevOps Engineer | FinOps Engineer",
+      "url": "https://alwyn79.github.io/my-portfolio/",
+      "sameAs": [
+        "https://github.com/alwyn79",
+        "https://linkedin.com/in/alwyn-roy"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      }
+    }
+  </script>
 </head>
-<body class="bg-bg text-white font-body antialiased overflow-x-hidden">
+<body class="antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- NOISE OVERLAY -->
-  <div class="noise-overlay"></div>
-
-  <!-- ══════════════════════ NAV ══════════════════════ -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="#home" class="font-display text-lg font-800 tracking-tight">
-        Alwyn <span class="text-accent">Roy</span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <ul class="hidden md:flex items-center gap-8">
-        <li><a href="#about"      class="nav-link font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">About</a></li>
-        <li><a href="#skills"     class="nav-link font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">Skills</a></li>
-        <li><a href="#experience" class="nav-link font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">Experience</a></li>
-        <li><a href="#projects"   class="nav-link font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">Projects</a></li>
-        <li><a href="#contact"    class="nav-link font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">Contact</a></li>
-        <li>
-          <a href="resume.pdf" download
-             class="font-mono text-xs uppercase tracking-widest text-accent border border-accent/40 px-4 py-2 rounded-sm hover:bg-accent hover:text-bg transition-all duration-200">
-            Resume ↓
-          </a>
-        </li>
-      </ul>
-
-      <!-- Mobile Hamburger -->
-      <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu">
-        <div class="hamburger-icon">
-          <span></span><span></span><span></span>
-        </div>
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-t border-white/5">
-      <ul class="flex flex-col px-6 py-6 gap-5">
-        <li><a href="#about"      class="mobile-nav-link font-mono text-xs uppercase tracking-widest text-muted">About</a></li>
-        <li><a href="#skills"     class="mobile-nav-link font-mono text-xs uppercase tracking-widest text-muted">Skills</a></li>
-        <li><a href="#experience" class="mobile-nav-link font-mono text-xs uppercase tracking-widest text-muted">Experience</a></li>
-        <li><a href="#projects"   class="mobile-nav-link font-mono text-xs uppercase tracking-widest text-muted">Projects</a></li>
-        <li><a href="#contact"    class="mobile-nav-link font-mono text-xs uppercase tracking-widest text-muted">Contact</a></li>
-        <li><a href="resume.pdf" download class="font-mono text-xs uppercase tracking-widest text-accent border border-accent/30 px-4 py-2 rounded-sm inline-block">Resume ↓</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ══════════════════════ HERO ══════════════════════ -->
-  <section id="home" class="relative min-h-screen flex flex-col justify-center px-6 lg:px-12 pt-20 overflow-hidden">
-
-    <!-- Background grid -->
-    <div class="absolute inset-0 bg-grid-pattern bg-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,black_40%,transparent_100%)]"></div>
-
-    <!-- Glow orbs -->
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-orb hero-orb-3"></div>
-
-    <div class="max-w-7xl mx-auto w-full relative z-10">
-      <!-- Eyebrow -->
-      <div class="flex items-center gap-3 mb-6 animate-fade-up" style="animation-delay:0.1s">
-        <span class="w-8 h-px bg-accent"></span>
-        <span class="font-mono text-xs text-accent uppercase tracking-[0.2em]">DevOps Engineer · AWS Certified · Kochi, India</span>
-      </div>
-
-      <!-- Title -->
-      <h1 class="font-display font-extrabold leading-[0.95] tracking-tight mb-6 animate-fade-up" style="animation-delay:0.2s; font-size: clamp(3rem, 9vw, 7rem);">
-        Automate<br>
-        <span class="text-accent">Everything.</span><br>
-        <span class="text-white/30 font-normal" style="font-size:0.45em; letter-spacing:-0.01em;">Build resilient · Scale fearlessly · Observe always</span>
-      </h1>
-
-      <!-- Description -->
-      <p class="text-white/50 max-w-xl text-base leading-relaxed mb-8 animate-fade-up" style="animation-delay:0.3s">
-        3+ years building zero-touch CI/CD pipelines, GitOps-managed Kubernetes platforms,
-        and FinOps systems on AWS. I replace manual toil with code and ensure reliability through deep observability.
-      </p>
-
-      <!-- CTA Buttons -->
-      <div class="flex flex-wrap gap-4 mb-12 animate-fade-up" style="animation-delay:0.4s">
-        <a href="#projects"
-           class="bg-accent text-bg font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-sm font-medium hover:opacity-85 hover:-translate-y-0.5 transition-all duration-200">
-          View Projects
+  <!-- ══════════════════════ NAVBAR ══════════════════════ -->
+  <header>
+    <nav id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50" aria-label="Primary Navigation">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-[var(--text-primary)]">
+          <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary-soft)] border border-[var(--accent-primary-border)] flex items-center justify-center font-mono text-xs font-semibold text-[var(--accent-primary)]">AR</span>
+          <span>Alwyn <span class="text-[var(--accent-primary)]">Roy</span></span>
         </a>
-        <a href="resume.pdf" download
-           class="border border-white/15 text-white font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-sm hover:border-accent hover:text-accent transition-all duration-200">
-          Download Resume
-        </a>
-        <a href="#contact"
-           class="border border-white/15 text-white font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-sm hover:border-accent hover:text-accent transition-all duration-200">
-          Contact Me
-        </a>
-      </div>
 
-      <!-- AWS Cert Badge -->
-      <div class="inline-flex items-center gap-4 bg-accent/5 border border-accent/20 rounded-sm px-5 py-3 mb-16 animate-fade-up" style="animation-delay:0.5s">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-lg flex-shrink-0">☁</div>
-        <div>
-          <div class="font-display font-bold text-sm">AWS Certified Solutions Architect</div>
-          <div class="font-mono text-xs text-muted uppercase tracking-wider mt-0.5">Associate · Amazon Web Services</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- METRICS BAR -->
-    <div class="relative z-10 max-w-7xl mx-auto w-full">
-      <div class="grid grid-cols-2 md:grid-cols-4 border border-white/7 divide-x divide-white/7 animate-fade-up" style="animation-delay:0.6s">
-        <div class="metric-card text-center py-8 px-4 border-b md:border-b-0 border-white/7">
-          <div class="font-display font-extrabold text-accent leading-none mb-1" style="font-size:2.6rem" data-count="15" data-suffix="%">0%</div>
-          <div class="font-mono text-xs text-muted uppercase tracking-wider">Cloud Cost Reduction</div>
-        </div>
-        <div class="metric-card text-center py-8 px-4 border-b md:border-b-0 border-white/7">
-          <div class="font-display font-extrabold text-accent leading-none mb-1" style="font-size:2.6rem" data-count="70" data-suffix="%">0%</div>
-          <div class="font-mono text-xs text-muted uppercase tracking-wider">Deployment Effort Cut</div>
-        </div>
-        <div class="metric-card text-center py-8 px-4">
-          <div class="font-display font-extrabold text-accent leading-none mb-1" style="font-size:2.6rem" data-count="40" data-suffix="%">0%</div>
-          <div class="font-mono text-xs text-muted uppercase tracking-wider">Faster Incident Detection</div>
-        </div>
-        <div class="metric-card text-center py-8 px-4">
-          <div class="font-display font-extrabold text-accent leading-none mb-1" style="font-size:2.6rem" data-count="5" data-suffix="">0</div>
-          <div class="font-mono text-xs text-muted uppercase tracking-wider">Microservices Automated</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════ ABOUT ══════════════════════ -->
-  <section id="about" class="py-28 px-6 lg:px-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <!-- Text -->
-        <div class="reveal">
-          <div class="section-eyebrow">Who I Am</div>
-          <h2 class="section-title">Building Infrastructure<br><span class="text-accent">That Never Sleeps</span></h2>
-          <p class="text-white/50 leading-relaxed mb-5">
-            I'm a DevOps Engineer at <strong class="text-white">Abilytics Consulting</strong> with 3+ years of hands-on experience
-            building and operating cloud infrastructure on AWS — from zero-touch CI/CD pipelines and
-            Terraform-managed environments to a full GitOps observability platform.
-          </p>
-          <p class="text-white/50 leading-relaxed mb-8">
-            My focus is eliminating manual toil through automation, enforcing cost governance through FinOps,
-            and ensuring production reliability through deep, three-signal observability
-            (metrics, logs, and distributed traces).
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <span class="info-chip">📍 Kochi, Kerala, India</span>
-            <span class="info-chip">🎓 M.Sc. Computer Science</span>
-            <span class="info-chip">☁ AWS CSA – Associate</span>
-            <span class="info-chip">⚡ 3+ Years Experience</span>
-          </div>
-        </div>
-
-        <!-- Card grid -->
-        <div class="reveal grid grid-cols-2 gap-4">
-          <div class="about-card col-span-2 bg-accent/5 border-accent/20">
-            <div class="text-2xl mb-3">🔄</div>
-            <div class="font-display font-bold text-base mb-1">GitOps First</div>
-            <div class="text-white/40 text-sm">Every change tracked in Git. ArgoCD reconciles cluster state within 3 minutes — no manual kubectl ops.</div>
-          </div>
-          <div class="about-card">
-            <div class="text-2xl mb-3">💰</div>
-            <div class="font-display font-bold text-sm mb-1">FinOps Expert</div>
-            <div class="text-white/40 text-xs">15% sustained AWS cost reduction through rightsizing & governance.</div>
-          </div>
-          <div class="about-card">
-            <div class="text-2xl mb-3">📊</div>
-            <div class="font-display font-bold text-sm mb-1">Observability</div>
-            <div class="text-white/40 text-xs">Prometheus, Loki, Tempo unified under Grafana Alloy with RUM via Faro.</div>
-          </div>
-          <div class="about-card">
-            <div class="text-2xl mb-3">🏗</div>
-            <div class="font-display font-bold text-sm mb-1">IaC Everything</div>
-            <div class="text-white/40 text-xs">100% Terraform. Env spin-up: hours → under 10 min.</div>
-          </div>
-          <div class="about-card">
-            <div class="text-2xl mb-3">🛡</div>
-            <div class="font-display font-bold text-sm mb-1">Security</div>
-            <div class="text-white/40 text-xs">Zero critical findings across all internal compliance reviews.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════ SKILLS ══════════════════════ -->
-  <section id="skills" class="py-28 px-6 lg:px-12 bg-surface">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-eyebrow reveal">Technical Arsenal</div>
-      <h2 class="section-title reveal">Skills & Tools</h2>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5 reveal">
-
-        <div class="skill-group">
-          <div class="skill-group-title">☁ AWS & Cloud</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">EC2</span><span class="skill-tag">ECS</span><span class="skill-tag">EKS</span>
-            <span class="skill-tag">RDS</span><span class="skill-tag">S3</span><span class="skill-tag">VPC</span>
-            <span class="skill-tag">IAM</span><span class="skill-tag">Lambda</span><span class="skill-tag">ECR</span>
-            <span class="skill-tag">CloudWatch</span><span class="skill-tag">CloudTrail</span>
-            <span class="skill-tag">SNS</span><span class="skill-tag">EventBridge</span>
-            <span class="skill-tag">API Gateway</span><span class="skill-tag">Organizations</span>
-            <span class="skill-tag">Route 53</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">⚙ DevOps & CI/CD</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Jenkins</span><span class="skill-tag">GitHub Actions</span>
-            <span class="skill-tag">Docker</span><span class="skill-tag">Amazon ECR</span>
-            <span class="skill-tag">ECS Rolling</span><span class="skill-tag">Blue-Green</span>
-            <span class="skill-tag">ArgoCD</span><span class="skill-tag">Kustomize</span>
-            <span class="skill-tag">Helm</span><span class="skill-tag">GitOps</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">☸ Kubernetes</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Minikube</span><span class="skill-tag">Helm</span>
-            <span class="skill-tag">Kustomize</span><span class="skill-tag">ArgoCD</span>
-            <span class="skill-tag">App of Apps</span><span class="skill-tag">selfHeal</span>
-            <span class="skill-tag">Drift Correction</span><span class="skill-tag">RBAC</span>
-            <span class="skill-tag">ServiceMonitors</span><span class="skill-tag">ConfigMaps</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">📊 Observability</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Prometheus</span><span class="skill-tag">Grafana</span>
-            <span class="skill-tag">Loki</span><span class="skill-tag">Tempo</span>
-            <span class="skill-tag">OpenTelemetry</span><span class="skill-tag">Grafana Alloy</span>
-            <span class="skill-tag">Grafana Faro</span><span class="skill-tag">RUM</span>
-            <span class="skill-tag">PromQL</span><span class="skill-tag">CloudWatch</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">💰 IaC & FinOps</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Terraform</span><span class="skill-tag">CloudFormation</span>
-            <span class="skill-tag">Remote State</span><span class="skill-tag">DynamoDB Lock</span>
-            <span class="skill-tag">CloudHealth</span><span class="skill-tag">Cloudability</span>
-            <span class="skill-tag">Cost Explorer</span><span class="skill-tag">CUR</span>
-            <span class="skill-tag">Reserved Instances</span><span class="skill-tag">Savings Plans</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">🔐 Security</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">IAM Least-Privilege</span>
-            <span class="skill-tag">Security Groups</span>
-            <span class="skill-tag">Encryption at Rest</span>
-            <span class="skill-tag">Encryption in Transit</span>
-            <span class="skill-tag">AWS Config</span>
-            <span class="skill-tag">CloudTrail</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">🌐 Networking</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">VPC</span><span class="skill-tag">Subnets</span>
-            <span class="skill-tag">Route Tables</span><span class="skill-tag">NAT Gateway</span>
-            <span class="skill-tag">Load Balancers</span><span class="skill-tag">Route 53</span>
-            <span class="skill-tag">iptables</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-title">💻 OS & Scripting</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Linux (Ubuntu)</span>
-            <span class="skill-tag">Amazon Linux</span>
-            <span class="skill-tag">Bash</span><span class="skill-tag">Python</span>
-            <span class="skill-tag">Python (Boto3)</span>
-            <span class="skill-tag">Shell Automation</span>
-            <span class="skill-tag">systemd</span>
-            <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════ EXPERIENCE ══════════════════════ -->
-  <section id="experience" class="py-28 px-6 lg:px-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-eyebrow reveal">Work History</div>
-      <h2 class="section-title reveal">Professional Experience</h2>
-
-      <div class="exp-card reveal">
-        <!-- Left accent bar -->
-        <div class="exp-accent-bar"></div>
-
-        <div class="exp-header">
-          <div>
-            <h3 class="font-display font-bold text-xl tracking-tight">DevOps Engineer — Cloud & FinOps</h3>
-            <p class="font-mono text-xs text-accent uppercase tracking-wider mt-1">Abilytics Consulting Pvt Ltd · Kochi, India</p>
-          </div>
-          <span class="exp-period">Aug 2022 – Present</span>
-        </div>
-
-        <!-- KPI pills -->
-        <div class="flex flex-wrap gap-3 mb-8">
-          <span class="kpi-pill text-accent border-accent/30 bg-accent/5">↓ 15% AWS Spend</span>
-          <span class="kpi-pill text-blue border-blue/30 bg-blue/5">↓ 70% Deploy Effort</span>
-          <span class="kpi-pill text-amber border-amber/30 bg-amber/5">↓ 40% MTTD</span>
-          <span class="kpi-pill text-accent border-accent/30 bg-accent/5">0 Critical Security Findings</span>
-        </div>
-
-        <ul class="space-y-4">
-          <li class="exp-bullet">Designed and shipped a <strong>source-to-production CI/CD pipeline</strong> (GitHub Actions + Jenkins → Docker → ECR → ECS) covering five containerised services. Deployment effort dropped <strong>70%</strong> and environment drift was eliminated.</li>
-          <li class="exp-bullet">Replaced <strong>100% of manually provisioned AWS infrastructure</strong> with modular Terraform — EC2, ECS, RDS, S3, VPC, IAM. Environment provisioning: hours → <strong>under 10 minutes</strong>; rollbacks became a single command.</li>
-          <li class="exp-bullet">Built a <strong>GitOps-managed Kubernetes platform</strong> with ArgoCD — all manifests stored in Git, cluster state auto-reconciled within <strong>3 minutes</strong>, zero manual kubectl operations.</li>
-          <li class="exp-bullet">Deployed a <strong>three-signal observability stack</strong> — Prometheus + Grafana (metrics), Loki (logs), Tempo + OpenTelemetry (traces) — unified under Grafana Alloy. Added Grafana Faro for Real User Monitoring on the frontend.</li>
-          <li class="exp-bullet">Reduced monthly <strong>AWS spend by 15%</strong>: rightsized EC2 instances, purged unattached EBS volumes, enforced mandatory tagging, converted on-demand to Reserved Instances and Savings Plans.</li>
-          <li class="exp-bullet">Deployed <strong>CloudHealth and Cloudability</strong> across a multi-account AWS Organisation with executive dashboards surfacing per-team cost waste that had previously been invisible.</li>
-          <li class="exp-bullet">Built a <strong>serverless anomaly detection pipeline</strong> (Lambda + EventBridge + SNS) — daily budget scans, automated alerts to engineering and management, reclaiming ~2 hrs/week from manual finance reviews.</li>
-          <li class="exp-bullet">Cut <strong>MTTD by 40%</strong> via centralised CloudWatch dashboards and alarms across ECS, API Gateway, RDS, and Lambda.</li>
-          <li class="exp-bullet">Enforced <strong>least-privilege IAM policies</strong>, encryption at rest and in transit, mandatory resource tagging, and CloudTrail audit logging — cleared all internal compliance reviews with <strong>zero critical findings</strong>.</li>
-          <li class="exp-bullet">Automated routine Linux instance operations (Ubuntu and Amazon Linux) using Bash and Python, eliminating recurring manual tasks and reducing operational toil.</li>
+        <!-- Desktop Links -->
+        <ul class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-wider">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"
+                  class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary-border)] transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg class="icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg class="icon-moon w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a href="resume.pdf" download="Alwyn_Roy_Resume.pdf"
+             class="btn-secondary text-xs font-mono uppercase tracking-wider px-4 py-2">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Resume
+          </a>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex lg:hidden items-center gap-2">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"
+                  class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--text-secondary)]">
+            <svg class="icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu"
+                  class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--text-primary)]">
+            <svg class="menu-icon-open w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="menu-icon-close w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ══════════════════════ PROJECTS ══════════════════════ -->
-  <section id="projects" class="py-28 px-6 lg:px-12 bg-surface">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-eyebrow reveal">Case Studies</div>
-      <h2 class="section-title reveal">Key Projects</h2>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] px-5 py-5">
+        <ul class="flex flex-col gap-3.5 text-sm font-mono uppercase tracking-wider">
+          <li><a href="#about" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">About</a></li>
+          <li><a href="#skills" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Skills</a></li>
+          <li><a href="#experience" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Experience</a></li>
+          <li><a href="#projects" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Projects</a></li>
+          <li><a href="#certifications" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Certifications</a></li>
+          <li><a href="#contact" class="block py-1 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Contact</a></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-[var(--border-subtle)]">
+          <a href="resume.pdf" download="Alwyn_Roy_Resume.pdf" class="btn-primary w-full py-2.5 text-xs font-mono uppercase tracking-wider">
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-      <div class="space-y-6">
+  <main id="main-content">
+    <!-- ══════════════════════ HERO SECTION ══════════════════════ -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 px-5 sm:px-8 lg:px-12 overflow-hidden">
+      <!-- Subtle Cloud Grid + Animated Topology SVG -->
+      <div class="absolute inset-0 bg-infra-grid pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--bg-primary)] pointer-events-none" aria-hidden="true"></div>
 
-        <!-- FEATURED -->
-        <div class="project-card-featured reveal">
-          <div class="project-featured-left">
-            <span class="featured-badge">★ Flagship Project</span>
-            <h3 class="font-display font-bold text-2xl tracking-tight mt-3 mb-4">GitOps Full-Stack Observability Platform</h3>
+      <!-- Subtle Animated Cloud Topology Background -->
+      <svg class="absolute right-0 top-12 w-[620px] h-[620px] opacity-25 pointer-events-none hidden md:block" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="320" cy="260" r="190" stroke="var(--accent-primary)" stroke-opacity="0.18" stroke-dasharray="6 8" />
+        <circle cx="320" cy="260" r="125" stroke="var(--accent-secondary)" stroke-opacity="0.22" stroke-dasharray="4 6" />
+        <line x1="150" y1="180" x2="320" y2="260" stroke="var(--accent-primary)" stroke-opacity="0.22" />
+        <line x1="470" y1="170" x2="320" y2="260" stroke="var(--accent-secondary)" stroke-opacity="0.22" />
+        <line x1="210" y1="410" x2="320" y2="260" stroke="var(--accent-primary)" stroke-opacity="0.22" />
+        <line x1="445" y1="395" x2="320" y2="260" stroke="var(--accent-secondary)" stroke-opacity="0.22" />
+        <circle cx="320" cy="260" r="8" fill="var(--accent-primary)" class="cloud-node-pulse" />
+        <circle cx="150" cy="180" r="5" fill="var(--accent-secondary)" class="cloud-node-pulse" />
+        <circle cx="470" cy="170" r="5" fill="var(--accent-primary)" class="cloud-node-pulse" />
+        <circle cx="210" cy="410" r="5" fill="var(--accent-secondary)" class="cloud-node-pulse" />
+        <circle cx="445" cy="395" r="5" fill="var(--accent-primary)" class="cloud-node-pulse" />
+      </svg>
 
-            <div class="space-y-4 mb-6">
-              <div>
-                <div class="ps-label">Problem</div>
-                <p class="text-white/50 text-sm leading-relaxed">No unified observability — logs, metrics, and traces siloed with no GitOps control. Manual kubectl ops caused configuration drift.</p>
-              </div>
-              <div>
-                <div class="ps-label">Solution</div>
-                <p class="text-white/50 text-sm leading-relaxed">Next.js + NestJS on Kubernetes managed by ArgoCD with selfHeal and prune. Three-signal observability unified under Grafana Alloy. OpenTelemetry SDK on backend, Grafana Faro RUM on frontend.</p>
-              </div>
+      <div class="max-w-7xl mx-auto w-full relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Identity & CTAs -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--accent-primary-soft)] border border-[var(--accent-primary-border)] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
+              <span class="font-mono text-xs text-[var(--accent-primary)] tracking-wide">Kerala, India · 3.7+ Years Experience</span>
             </div>
 
-            <div class="impact-pill mb-6">
-              <span class="text-accent">⚡</span>
-              <span class="font-mono text-xs text-accent">Drift reconciled in 3min · SLO 99.9% · p95 &lt;500ms · Full frontend-to-DB visibility</span>
+            <h1 class="font-display font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.08] mb-4">
+              Alwyn <span class="text-[var(--accent-primary)]">Roy</span>
+            </h1>
+
+            <p class="font-mono text-sm sm:text-base text-[var(--accent-secondary)] font-medium mb-6">
+              Cloud Engineer | DevOps Engineer | FinOps Engineer
+            </p>
+
+            <p class="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+              Cloud and Infrastructure Engineer with 3.7+ years of experience across AWS and Oracle Cloud Infrastructure (OCI). I specialize in cloud infrastructure management, observability, infrastructure automation, and FinOps cost optimization.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 mb-8">
+              <a href="#projects" class="btn-primary px-6 py-3 text-sm">
+                View Projects
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <a href="resume.pdf" download="Alwyn_Roy_Resume.pdf" class="btn-secondary px-6 py-3 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-              <span class="proj-tag">ArgoCD</span><span class="proj-tag">Kubernetes</span>
-              <span class="proj-tag">Next.js</span><span class="proj-tag">NestJS</span>
-              <span class="proj-tag">MySQL</span><span class="proj-tag">Prometheus</span>
-              <span class="proj-tag">Grafana</span><span class="proj-tag">Loki</span>
-              <span class="proj-tag">Tempo</span><span class="proj-tag">OpenTelemetry</span>
-              <span class="proj-tag">Grafana Faro</span><span class="proj-tag">Alloy</span>
+            <!-- Social Links -->
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="https://github.com/alwyn79" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                </svg>
+                <span>github.com/alwyn79</span>
+              </a>
+              <span class="text-[var(--border-strong)]" aria-hidden="true">|</span>
+              <a href="https://linkedin.com/in/alwyn-roy" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+                <span>linkedin.com/in/alwyn-roy</span>
+              </a>
             </div>
           </div>
 
-          <!-- Architecture diagram -->
-          <div class="project-featured-right">
-            <div class="arch-box">
-              <div class="font-mono text-xs text-muted mb-4 uppercase tracking-widest">Architecture</div>
-              <pre class="arch-pre"><span class="text-accent">[ Git Repository ]</span>
-      │  manifests
-      ▼
-<span class="text-blue">[ ArgoCD ]</span> ── selfHeal + prune
+          <!-- Right Column: Professional Profile & Cloud Operations Visual -->
+          <div class="lg:col-span-5">
+            <div class="surface-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+              <div class="flex items-center justify-between pb-5 mb-5 border-b border-[var(--border-subtle)]">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[var(--accent-primary)] to-[var(--accent-secondary)] p-[2px]">
+                    <div class="w-full h-full rounded-[10px] bg-[var(--bg-secondary)] flex items-center justify-center font-display font-bold text-lg text-[var(--accent-primary)]">
+                      AR
+                    </div>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-base">Alwyn Roy</div>
+                    <div class="font-mono text-xs text-[var(--text-secondary)]">Systems Engineer – Cloud</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary-border)]">
+                  AWS · OCI
+                </span>
+              </div>
+
+              <!-- Infrastructure Focus Summary -->
+              <div class="space-y-3 mb-6">
+                <div class="elevated-card rounded-lg p-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]"></span>
+                    <span class="text-xs font-medium">Multi-Cloud Operations</span>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--text-secondary)]">AWS &amp; OCI</span>
+                </div>
+                <div class="elevated-card rounded-lg p-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent-secondary)]"></span>
+                    <span class="text-xs font-medium">IaC &amp; Automation</span>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--text-secondary)]">Terraform · Docker · CI/CD</span>
+                </div>
+                <div class="elevated-card rounded-lg p-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent-amber)]"></span>
+                    <span class="text-xs font-medium">Observability &amp; FinOps</span>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--text-secondary)]">Prometheus · Grafana · Cost</span>
+                </div>
+              </div>
+
+              <!-- Verified Credentials Strip -->
+              <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">AWS SAA-C03</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">OCI Foundations</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">FinOps Certified</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">MongoDB Dev</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ ABOUT ME ══════════════════════ -->
+    <section id="about" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-6 reveal">
+            <div class="section-eyebrow">About Me</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-6">
+              Engineering Reliable, Observable &amp; Cost-Efficient Cloud Systems
+            </h2>
+            <p class="text-[var(--text-secondary)] leading-relaxed mb-4">
+              I am a Cloud and Infrastructure Engineer based in <strong class="text-[var(--text-primary)]">Kerala, India</strong> with <strong class="text-[var(--text-primary)]">3.7+ years of experience</strong> across IT infrastructure, cloud operations, DevOps automation, and FinOps.
+            </p>
+            <p class="text-[var(--text-secondary)] leading-relaxed mb-6">
+              My work spans managing production workloads on <strong class="text-[var(--text-primary)]">Amazon Web Services (AWS)</strong> and <strong class="text-[var(--text-primary)]">Oracle Cloud Infrastructure (OCI)</strong>, building centralized observability platforms, automating operational tasks with Python and Terraform, and establishing cloud financial governance to eliminate waste.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill">Kerala, India</span>
+              <span class="skill-pill">3.7+ Years IT &amp; Cloud</span>
+              <span class="skill-pill">AWS &amp; OCI</span>
+              <span class="skill-pill">DevOps &amp; FinOps</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4 reveal">
+            <div class="surface-card rounded-xl p-5">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-base mb-1.5">Multi-Cloud Infrastructure</h3>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Managing compute, networking, databases, and identity across AWS and OCI with security and high availability in mind.
+              </p>
+            </div>
+
+            <div class="surface-card rounded-xl p-5">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-base mb-1.5">Automation &amp; IaC</h3>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Replacing manual infrastructure tasks with Terraform, Docker, GitHub Actions CI/CD, Python, and PowerShell scripts.
+              </p>
+            </div>
+
+            <div class="surface-card rounded-xl p-5">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-base mb-1.5">Monitoring &amp; Observability</h3>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Building proactive monitoring with Prometheus, Grafana, Node &amp; Blackbox Exporters, CloudWatch, and custom OCI SDK monitors.
+              </p>
+            </div>
+
+            <div class="surface-card rounded-xl p-5">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+                  <path d="M12 18V6"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-base mb-1.5">FinOps &amp; Cost Governance</h3>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Implementing resource rightsizing, tagging standards, budget alerts, and automated anomaly reporting to optimize cloud spend.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ TECHNICAL SKILLS ══════════════════════ -->
+    <section id="skills" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 reveal">
+          <div class="section-eyebrow">Technical Capabilities</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-3">Skills &amp; Technologies</h2>
+          <p class="text-[var(--text-secondary)] text-sm sm:text-base">
+            Core platforms, tools, and engineering practices used across production cloud operations, automation, and FinOps.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. Cloud Platforms -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">Cloud Platforms</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Amazon Web Services (AWS)</span>
+              <span class="skill-pill">Oracle Cloud Infrastructure (OCI)</span>
+            </div>
+          </div>
+
+          <!-- 2. DevOps & Automation -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">DevOps &amp; Automation</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Docker Compose</span>
+              <span class="skill-pill">Terraform</span>
+              <span class="skill-pill">GitHub Actions</span>
+              <span class="skill-pill">CI/CD</span>
+              <span class="skill-pill">Nginx</span>
+              <span class="skill-pill">Linux Administration</span>
+              <span class="skill-pill">Windows Server Administration</span>
+            </div>
+          </div>
+
+          <!-- 3. Monitoring & Observability -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">Monitoring &amp; Observability</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Prometheus</span>
+              <span class="skill-pill">Grafana</span>
+              <span class="skill-pill">Node Exporter</span>
+              <span class="skill-pill">Blackbox Exporter</span>
+              <span class="skill-pill">CloudWatch</span>
+            </div>
+          </div>
+
+          <!-- 4. Programming & Scripting -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">Programming &amp; Scripting</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">PowerShell</span>
+              <span class="skill-pill">REST APIs</span>
+            </div>
+          </div>
+
+          <!-- 5. Databases -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">Databases</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">MongoDB</span>
+              <span class="skill-pill">Oracle Database</span>
+            </div>
+          </div>
+
+          <!-- 6. FinOps & Cloud Optimization -->
+          <div class="surface-card rounded-xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+              <span class="w-8 h-8 rounded-lg bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-base">FinOps &amp; Cloud Optimization</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Cloud Cost Optimization</span>
+              <span class="skill-pill">Resource Rightsizing</span>
+              <span class="skill-pill">Cost Monitoring</span>
+              <span class="skill-pill">Budget Management</span>
+              <span class="skill-pill">Resource Tagging</span>
+              <span class="skill-pill">Cost Anomaly Detection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ PROFESSIONAL EXPERIENCE ══════════════════════ -->
+    <section id="experience" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 reveal">
+          <div class="section-eyebrow">Career History</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-3">Professional Experience</h2>
+          <p class="text-[var(--text-secondary)] text-sm sm:text-base">
+            3.7+ years managing cloud infrastructure, automating operations, implementing monitoring, and driving FinOps practices.
+          </p>
+        </div>
+
+        <div class="relative pl-10 space-y-8">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <!-- Current Role -->
+          <article class="surface-card rounded-xl p-6 sm:p-8 relative reveal">
+            <span class="absolute -left-[2.05rem] top-8 w-4 h-4 rounded-full bg-[var(--accent-primary)] ring-4 ring-[var(--bg-primary)]" aria-hidden="true"></span>
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+              <div>
+                <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1">
+                  <span>Current Role</span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">Systems Engineer – Cloud</h3>
+                <p class="text-sm font-medium text-[var(--text-secondary)] mt-0.5">Checkout-Point Technologies Private Limited</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                [Start Date – Present]
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-primary)] mt-1">▸</span>
+                <span>Manage and operate cloud infrastructure across <strong class="text-[var(--text-primary)]">Oracle Cloud Infrastructure (OCI)</strong> and <strong class="text-[var(--text-primary)]">AWS</strong>, ensuring availability, security, and operational reliability.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-primary)] mt-1">▸</span>
+                <span>Design and maintain infrastructure monitoring and alerting using <strong class="text-[var(--text-primary)]">Prometheus, Grafana, Node Exporter, Blackbox Exporter</strong>, and custom <strong class="text-[var(--text-primary)]">OCI SDK / Python</strong> health checks (Compute, Load Balancers, DB backups, Data Guard replication).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-primary)] mt-1">▸</span>
+                <span>Automate recurring infrastructure operations, Linux &amp; Windows Server administration, and containerized deployments using <strong class="text-[var(--text-primary)]">Docker, Docker Compose, Nginx, Python, and PowerShell</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-primary)] mt-1">▸</span>
+                <span>Drive <strong class="text-[var(--text-primary)]">FinOps</strong> governance through cost monitoring, resource rightsizing, tagging enforcement, and automated budget/anomaly reporting.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Previous Role -->
+          <article class="surface-card rounded-xl p-6 sm:p-8 relative reveal">
+            <span class="absolute -left-[2.05rem] top-8 w-4 h-4 rounded-full bg-[var(--accent-secondary)] ring-4 ring-[var(--bg-primary)]" aria-hidden="true"></span>
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+              <div>
+                <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-secondary)] mb-1">
+                  <span>Previous Experience</span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">Cloud &amp; DevOps Engineer</h3>
+                <p class="text-sm font-medium text-[var(--text-secondary)] mt-0.5">Abilytics Consulting Pvt Ltd</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                [Start Date – End Date]
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-secondary)] mt-1">▸</span>
+                <span>Managed AWS cloud operations and provisioned infrastructure using <strong class="text-[var(--text-primary)]">Terraform</strong>, standardizing environments and reducing manual setup.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-secondary)] mt-1">▸</span>
+                <span>Implemented <strong class="text-[var(--text-primary)]">CI/CD</strong> workflows with <strong class="text-[var(--text-primary)]">GitHub Actions</strong> and <strong class="text-[var(--text-primary)]">Docker</strong> to streamline application build and release cycles.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-secondary)] mt-1">▸</span>
+                <span>Configured centralized <strong class="text-[var(--text-primary)]">CloudWatch</strong> monitoring, alarms, and automated serverless cost reporting (<strong class="text-[var(--text-primary)]">AWS Cost Explorer, Lambda, EventBridge, SES</strong>).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[var(--accent-secondary)] mt-1">▸</span>
+                <span>Executed <strong class="text-[var(--text-primary)]">FinOps</strong> initiatives including resource rightsizing, unused resource cleanup, and tag-based cost allocation.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ FEATURED PROJECTS ══════════════════════ -->
+    <section id="projects" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="section-eyebrow">Engineering Work</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-2">Featured Projects</h2>
+            <p class="text-[var(--text-secondary)] text-sm sm:text-base max-w-2xl">
+              Production cloud monitoring systems, FinOps automation pipelines, Infrastructure as Code, and full-stack deployments.
+            </p>
+          </div>
+          <p id="project-filter-count" class="font-mono text-xs text-[var(--text-muted)]">Showing 5 of 5 projects</p>
+        </div>
+
+        <!-- Interactive Filter Controls -->
+        <div class="flex flex-wrap gap-2.5 mb-10 reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="monitoring" aria-pressed="false">Monitoring &amp; Observability</button>
+          <button type="button" class="filter-btn" data-filter="cloud-iac" aria-pressed="false">Cloud &amp; IaC</button>
+          <button type="button" class="filter-btn" data-filter="finops" aria-pressed="false">FinOps</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Project 1: OCI Infrastructure Monitoring System -->
+          <article class="surface-card rounded-2xl p-6 sm:p-8 reveal" data-categories="monitoring,cloud-iac">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary-border)]">
+                  OCI · Observability
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">1. OCI Infrastructure Monitoring System</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                  Internal / Private Repo
+                </span>
+              </div>
+            </div>
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              A Python and FastAPI-based monitoring service for Oracle Cloud Infrastructure that authenticates securely via OCI Instance Principals and exposes structured JSON health reports across compute, networking, and database tiers.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-amber)] mb-1.5">Problem Statement</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Checking OCI Load Balancer health, Compute instance states, Database backups, and Data Guard replication status manually across compartments delayed incident triage and lacked a unified API output.
+                </p>
+              </div>
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1.5">Solution</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Built a FastAPI service using the official OCI Python SDK and Instance Principals (zero hardcoded credentials) to collect, normalize, and serve real-time JSON reports for downstream dashboards and alerts.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">Key Features</div>
+              <ul class="grid sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Passwordless auth via OCI Instance Principals</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Load Balancer backend &amp; health monitoring</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Compute instance lifecycle &amp; status checks</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Database backup &amp; Data Guard replication monitoring</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Structured JSON reporting endpoints via FastAPI</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">OCI SDK</span>
+                <span class="skill-pill">FastAPI</span>
+                <span class="skill-pill">Instance Principals</span>
+                <span class="skill-pill">JSON API</span>
+              </div>
+              <button type="button" data-arch-toggle aria-expanded="false" aria-controls="arch-oci"
+                      class="font-mono text-xs text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
+                <span class="arch-toggle-label">View Architecture</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="arch-oci" class="hidden mt-4">
+              <pre class="arch-diagram p-4">[ OCI Compute (FastAPI + OCI Python SDK) ]
+      │  Auth: Instance Principals (IAM Dynamic Group)
+      ├──▶ Load Balancer API      ──▶ Backend Set Health
+      ├──▶ Core Compute API       ──▶ Instance Lifecycle &amp; Status
+      ├──▶ Database API           ──▶ Automated Backup Status
+      └──▶ Data Guard API         ──▶ Replication Lag &amp; Role
       │
       ▼
-<span class="text-accent">[ Kubernetes Cluster ]</span>
-  ├── Next.js
-  │   └── <span class="text-amber">Grafana Faro</span> (RUM)
-  ├── NestJS
-  │   └── <span class="text-amber">OTel SDK</span> (traces)
-  └── MySQL
-      └── <span class="text-amber">mysqld_exporter</span>
-
-<span class="text-blue">[ Grafana Alloy ]</span> ← collector
-  ├── → <span class="text-accent">Prometheus</span>  (metrics)
-  ├── → <span class="text-accent">Loki</span>       (logs)
-  └── → <span class="text-accent">Tempo</span>      (traces)
-        │
-        ▼
-  <span class="text-blue">[ Grafana · SLO Alerts ]</span></pre>
+[ Normalized JSON Reporting Endpoints ] ──▶ Dashboards / Alerting</pre>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Project Grid -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-          <div class="project-card reveal">
-            <div class="project-card-icon">🚀</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-3">End-to-End CI/CD — 5 Microservices</h3>
-            <div class="space-y-3 mb-4">
-              <div><div class="ps-label">Problem</div><p class="text-white/40 text-xs">Manual deployment with configuration drift across Dev, Staging, Prod.</p></div>
-              <div><div class="ps-label">Solution</div><p class="text-white/40 text-xs">Jenkins + GitHub Actions → Docker → ECR → ECS. Zero manual handoffs.</p></div>
-            </div>
-            <div class="impact-pill mb-4"><span class="font-mono text-xs text-accent">↓ 70% deploy effort · Zero config drift</span></div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="proj-tag-sm">Jenkins</span><span class="proj-tag-sm">GitHub Actions</span>
-              <span class="proj-tag-sm">Docker</span><span class="proj-tag-sm">ECR</span><span class="proj-tag-sm">ECS</span>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-icon">⏱</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-3">Terraform IaC Migration</h3>
-            <div class="space-y-3 mb-4">
-              <div><div class="ps-label">Problem</div><p class="text-white/40 text-xs">100% manual AWS provisioning — hours to spin up, no rollback capability.</p></div>
-              <div><div class="ps-label">Solution</div><p class="text-white/40 text-xs">Reusable Terraform modules with remote state (S3 + DynamoDB locking).</p></div>
-            </div>
-            <div class="impact-pill mb-4"><span class="font-mono text-xs text-accent">Hours → &lt;10 min · Single-command rollbacks</span></div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="proj-tag-sm">Terraform</span><span class="proj-tag-sm">EC2</span>
-              <span class="proj-tag-sm">ECS</span><span class="proj-tag-sm">RDS</span><span class="proj-tag-sm">VPC</span><span class="proj-tag-sm">IAM</span>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-icon">💰</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-3">FinOps Cost Optimisation</h3>
-            <div class="space-y-3 mb-4">
-              <div><div class="ps-label">Problem</div><p class="text-white/40 text-xs">Uncontrolled resource sprawl, budget overruns, no per-team visibility.</p></div>
-              <div><div class="ps-label">Solution</div><p class="text-white/40 text-xs">Rightsizing, zombie cleanup, tagging enforcement, RI/Savings Plans. CloudHealth + Cloudability dashboards.</p></div>
-            </div>
-            <div class="impact-pill mb-4"><span class="font-mono text-xs text-accent">↓ 15% sustained monthly spend</span></div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="proj-tag-sm">CloudHealth</span><span class="proj-tag-sm">Cloudability</span>
-              <span class="proj-tag-sm">Cost Explorer</span><span class="proj-tag-sm">CUR</span>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-icon">🔔</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-3">Serverless Cost Monitoring</h3>
-            <div class="space-y-3 mb-4">
-              <div><div class="ps-label">Problem</div><p class="text-white/40 text-xs">Delayed visibility into cost spikes — 2 hrs/week on manual reviews.</p></div>
-              <div><div class="ps-label">Solution</div><p class="text-white/40 text-xs">Lambda + EventBridge + SNS zero-maintenance daily anomaly detection pipeline.</p></div>
-            </div>
-            <div class="impact-pill mb-4"><span class="font-mono text-xs text-accent">Days → hours · 2 hrs/week reclaimed</span></div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="proj-tag-sm">Lambda</span><span class="proj-tag-sm">EventBridge</span>
-              <span class="proj-tag-sm">SNS</span><span class="proj-tag-sm">CloudWatch</span><span class="proj-tag-sm">Python</span>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-card-icon">🌐</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-3">MERN Stack Deployment</h3>
-            <div class="space-y-3 mb-4">
-              <div><div class="ps-label">Problem</div><p class="text-white/40 text-xs">No automated MERN deployment, no CDN, manual release process.</p></div>
-              <div><div class="ps-label">Solution</div><p class="text-white/40 text-xs">Docker + Nginx on EC2, static assets on S3, GitHub Actions orchestration.</p></div>
-            </div>
-            <div class="impact-pill mb-4"><span class="font-mono text-xs text-accent">Zero-touch releases · CDN-served assets</span></div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="proj-tag-sm">MERN</span><span class="proj-tag-sm">Docker</span>
-              <span class="proj-tag-sm">Nginx</span><span class="proj-tag-sm">EC2</span><span class="proj-tag-sm">S3</span>
-            </div>
-          </div>
-
-          <!-- Cert card -->
-          <div class="project-card reveal bg-gradient-to-br from-amber/5 to-orange-500/5 border-amber/20">
-            <div class="text-3xl mb-4">🏆</div>
-            <h3 class="font-display font-bold text-base tracking-tight mb-2">AWS Certified</h3>
-            <p class="text-white/40 text-xs mb-4">Solutions Architect – Associate. Validates expertise in designing distributed systems, cost optimisation, and security on AWS.</p>
-            <div class="ps-label mb-2">Education</div>
-            <p class="text-white/40 text-xs mb-1"><strong class="text-white/70">M.Sc. Computer Science</strong> · St. Berchmans College · 2020–2022</p>
-            <p class="text-white/40 text-xs"><strong class="text-white/70">B.Sc. Computer Science</strong> · College of Applied Science · 2017–2020</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════ CONTACT ══════════════════════ -->
-  <section id="contact" class="py-28 px-6 lg:px-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-eyebrow reveal">Get In Touch</div>
-      <h2 class="section-title reveal">Let's <span class="text-accent">Connect</span></h2>
-
-      <div class="grid lg:grid-cols-2 gap-12 items-start">
-        <!-- Left -->
-        <div class="reveal">
-          <p class="text-white/50 leading-relaxed mb-8 max-w-lg">
-            Open to opportunities where I can leverage my Cloud, Kubernetes, and FinOps expertise.
-            Whether you're scaling infrastructure, cutting cloud costs, or building observability from scratch — let's talk.
-          </p>
-
-          <div class="space-y-4">
-            <a href="mailto:alwynroy79@gmail.com" class="contact-link-card">
-              <div class="contact-icon">✉</div>
+          <!-- Project 2: Centralized Monitoring Platform -->
+          <article class="surface-card rounded-2xl p-6 sm:p-8 reveal" data-categories="monitoring">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
               <div>
-                <div class="font-display font-bold text-sm">Email</div>
-                <div class="font-mono text-xs text-muted mt-0.5">alwynroy79@gmail.com</div>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[var(--border-subtle)]">
+                  Prometheus · Grafana
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">2. Centralized Monitoring Platform</h3>
               </div>
-              <span class="ml-auto text-muted text-sm">→</span>
-            </a>
-            <a href="https://linkedin.com/in/alwyn-roy" target="_blank" rel="noopener" class="contact-link-card">
-              <div class="contact-icon font-bold text-xs">in</div>
-              <div>
-                <div class="font-display font-bold text-sm">LinkedIn</div>
-                <div class="font-mono text-xs text-muted mt-0.5">linkedin.com/in/alwyn-roy</div>
-              </div>
-              <span class="ml-auto text-muted text-sm">→</span>
-            </a>
-            <a href="https://github.com/alwyn79" target="_blank" rel="noopener" class="contact-link-card">
-              <div class="contact-icon">⌥</div>
-              <div>
-                <div class="font-display font-bold text-sm">GitHub</div>
-                <div class="font-mono text-xs text-muted mt-0.5">github.com/alwyn79</div>
-              </div>
-              <span class="ml-auto text-muted text-sm">→</span>
-            </a>
-            <a href="tel:+919072093079" class="contact-link-card">
-              <div class="contact-icon">☎</div>
-              <div>
-                <div class="font-display font-bold text-sm">Phone</div>
-                <div class="font-mono text-xs text-muted mt-0.5">+91 90720 93079</div>
-              </div>
-              <span class="ml-auto text-muted text-sm">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right -->
-        <div class="reveal">
-          <div class="bg-accent/5 border border-accent/20 rounded-sm p-8">
-            <div class="flex items-center gap-3 mb-5">
-              <span class="w-2 h-2 rounded-full bg-accent animate-pulse-slow"></span>
-              <span class="font-display font-bold">Available for Opportunities</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                Internal / Private Repo
+              </span>
             </div>
-            <p class="text-white/50 text-sm leading-relaxed mb-6">
-              Based in Kochi, Kerala, India. Open to remote roles globally, hybrid positions in India,
-              and relocation for the right opportunity.
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              A unified observability stack built on Prometheus and Grafana to monitor server health, endpoint availability, SSL certificate validity, and domain expiration from a single pane of glass.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
-              <span class="avail-tag">Remote OK</span>
-              <span class="avail-tag">Hybrid · India</span>
-              <span class="avail-tag">Open to Relocation</span>
-              <span class="avail-tag">Full-Time</span>
-              <span class="avail-tag">Contract</span>
-            </div>
-            <div class="border-t border-white/5 pt-6">
-              <div class="font-mono text-xs text-muted uppercase tracking-widest mb-4">Looking for Roles In</div>
-              <div class="flex flex-wrap gap-2">
-                <span class="avail-tag text-accent border-accent/30">DevOps Engineer</span>
-                <span class="avail-tag text-accent border-accent/30">Cloud Engineer</span>
-                <span class="avail-tag text-accent border-accent/30">SRE</span>
-                <span class="avail-tag text-accent border-accent/30">Platform Engineer</span>
-                <span class="avail-tag text-accent border-accent/30">FinOps Engineer</span>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-amber)] mb-1.5">Problem Statement</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Server resource metrics, external website uptime checks, SSL certificate renewals, and domain expiry dates were tracked separately, creating blind spots and reactive outages.
+                </p>
               </div>
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1.5">Solution</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Deployed Prometheus with Node Exporter for host telemetry and Blackbox Exporter for HTTP/HTTPS probing, paired with Grafana dashboards and threshold alerts.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">Key Features</div>
+              <ul class="grid sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Host CPU, memory, disk &amp; network metrics via Node Exporter</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Website availability &amp; latency probing via Blackbox Exporter</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Proactive SSL certificate expiry tracking</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Domain expiry monitoring &amp; Grafana alerting</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill">Prometheus</span>
+                <span class="skill-pill">Grafana</span>
+                <span class="skill-pill">Node Exporter</span>
+                <span class="skill-pill">Blackbox Exporter</span>
+              </div>
+              <button type="button" data-arch-toggle aria-expanded="false" aria-controls="arch-monitoring"
+                      class="font-mono text-xs text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
+                <span class="arch-toggle-label">View Architecture</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="arch-monitoring" class="hidden mt-4">
+              <pre class="arch-diagram p-4">[ Target Linux Hosts ] ──▶ Node Exporter (CPU / RAM / Disk) ──┐
+                                                             ├──▶ [ Prometheus ] ──▶ [ Grafana Dashboards &amp; Alerts ]
+[ Public Endpoints ]   ──▶ Blackbox Exporter (HTTP/SSL/DNS) ─┘</pre>
+            </div>
+          </article>
+
+          <!-- Project 3: Cloud Cost Monitoring & Optimization -->
+          <article class="surface-card rounded-2xl p-6 sm:p-8 reveal" data-categories="finops,cloud-iac">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] border border-[var(--border-subtle)]">
+                  AWS · FinOps
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">3. Cloud Cost Monitoring &amp; Optimization</h3>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                Internal / Private Repo
+              </span>
+            </div>
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              An automated serverless FinOps pipeline provisioned with Terraform that queries AWS Cost Explorer on a schedule and delivers actionable cost breakdowns and anomaly notifications via Amazon SES.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-amber)] mb-1.5">Problem Statement</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Manual AWS billing console checks meant unexpected spend spikes and idle resources were discovered late, slowing down cost governance across teams.
+                </p>
+              </div>
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1.5">Solution</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Automated daily/weekly cost extraction using EventBridge triggers, AWS Lambda, and Cost Explorer APIs, emailing formatted reports through SES and deploying the stack reproducibly with Terraform.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">Key Features</div>
+              <ul class="grid sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Scheduled EventBridge + Lambda cost extraction</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Automated email cost reports via Amazon SES</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Service-level spend visibility &amp; anomaly flags</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Infrastructure provisioned via Terraform</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill">AWS Cost Explorer</span>
+                <span class="skill-pill">AWS Lambda</span>
+                <span class="skill-pill">EventBridge</span>
+                <span class="skill-pill">Amazon SES</span>
+                <span class="skill-pill">Terraform</span>
+              </div>
+              <button type="button" data-arch-toggle aria-expanded="false" aria-controls="arch-finops"
+                      class="font-mono text-xs text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
+                <span class="arch-toggle-label">View Architecture</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="arch-finops" class="hidden mt-4">
+              <pre class="arch-diagram p-4">[ Amazon EventBridge (Cron) ] ──▶ [ AWS Lambda (Python) ] ──▶ [ AWS Cost Explorer API ]
+                                          │
+                                          ▼
+                                 [ Amazon SES ] ──▶ Automated Cost &amp; Optimization Reports
+(All resources managed via Terraform IaC)</pre>
+            </div>
+          </article>
+
+          <!-- Project 4: ExpenseFlow -->
+          <article class="surface-card rounded-2xl p-6 sm:p-8 reveal" data-categories="fullstack,cloud-iac">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[var(--border-subtle)]">
+                  Full-Stack · OCI Deployment
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">4. ExpenseFlow</h3>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                Private / Self-Hosted
+              </span>
+            </div>
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              A containerized expense-tracking web application built with React, Node.js, and SQLite, integrating Gmail API for automated transaction email parsing and deployed on Oracle Cloud Infrastructure behind Nginx.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-amber)] mb-1.5">Problem Statement</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Manually logging bank and card transaction alerts from email into spreadsheets was repetitive and error-prone.
+                </p>
+              </div>
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1.5">Solution</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Built a React + Node.js application with SQLite persistence and Gmail API integration, packaged in Docker and served on OCI via Nginx reverse proxy.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">Key Features</div>
+              <ul class="grid sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Gmail API integration for transaction ingestion</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Lightweight SQLite storage with Node.js REST API</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Dockerized frontend &amp; backend services</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Nginx reverse proxy on OCI compute instance</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill">React</span>
+                <span class="skill-pill">Node.js</span>
+                <span class="skill-pill">Docker</span>
+                <span class="skill-pill">SQLite</span>
+                <span class="skill-pill">Gmail API</span>
+                <span class="skill-pill">Nginx</span>
+                <span class="skill-pill">OCI</span>
+              </div>
+              <button type="button" data-arch-toggle aria-expanded="false" aria-controls="arch-expenseflow"
+                      class="font-mono text-xs text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
+                <span class="arch-toggle-label">View Architecture</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="arch-expenseflow" class="hidden mt-4">
+              <pre class="arch-diagram p-4">[ Client Browser ] ──▶ [ Nginx Reverse Proxy (OCI) ]
+                              ├──▶ [ React Frontend Container ]
+                              └──▶ [ Node.js API Container ] ──▶ [ SQLite DB ]
+                                          │
+                                          └──▶ [ Gmail API (OAuth) ]</pre>
+            </div>
+          </article>
+
+          <!-- Project 5: Cloud Infrastructure Automation -->
+          <article class="surface-card rounded-2xl p-6 sm:p-8 reveal" data-categories="cloud-iac">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary-border)]">
+                  IaC · CI/CD
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl mt-3">5. Cloud Infrastructure Automation</h3>
+              </div>
+              <a href="https://github.com/alwyn79/myTerraformProjects" target="_blank" rel="noopener noreferrer"
+                 class="btn-secondary px-3.5 py-1.5 text-xs font-mono">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                </svg>
+                GitHub Repo
+              </a>
+            </div>
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              Reusable Infrastructure as Code templates and CI/CD automation workflows built with Terraform, Docker, and GitHub Actions to standardize cloud provisioning and containerized application delivery.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-5">
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-amber)] mb-1.5">Problem Statement</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Manual cloud provisioning and ad-hoc deployments introduced configuration drift, slow environment setup, and inconsistent release processes.
+                </p>
+              </div>
+              <div class="elevated-card rounded-lg p-4">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] mb-1.5">Solution</div>
+                <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Codified infrastructure resources in modular Terraform configurations and automated validation, container builds, and deployments using GitHub Actions and Docker.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-2">Key Features</div>
+              <ul class="grid sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Modular Terraform Infrastructure as Code templates</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Automated CI/CD pipelines with GitHub Actions</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Containerized builds &amp; deployments with Docker</li>
+                <li class="flex items-center gap-2"><span class="text-[var(--accent-primary)]">•</span> Repeatable, version-controlled environment provisioning</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill">Terraform</span>
+                <span class="skill-pill">Docker</span>
+                <span class="skill-pill">GitHub Actions</span>
+                <span class="skill-pill">CI/CD</span>
+                <span class="skill-pill">Infrastructure as Code</span>
+              </div>
+              <button type="button" data-arch-toggle aria-expanded="false" aria-controls="arch-iac"
+                      class="font-mono text-xs text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
+                <span class="arch-toggle-label">View Architecture</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div id="arch-iac" class="hidden mt-4">
+              <pre class="arch-diagram p-4">[ Git Push / PR ] ──▶ [ GitHub Actions CI/CD ]
+                             ├──▶ Terraform fmt / validate / plan / apply
+                             └──▶ Docker Build &amp; Push ──▶ [ Target Cloud Environment ]</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ CERTIFICATIONS ══════════════════════ -->
+    <section id="certifications" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 reveal">
+          <div class="section-eyebrow">Verified Credentials</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-3">Certifications</h2>
+          <p class="text-[var(--text-secondary)] text-sm sm:text-base">
+            Industry certifications validating cloud architecture, OCI fundamentals, FinOps practices, and database development.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Cert 1 -->
+          <div class="surface-card rounded-xl p-6 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-lg bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] flex items-center justify-center font-mono text-xs font-bold">AWS</span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">SAA-C03</span>
+              </div>
+              <h3 class="font-display font-bold text-base mb-1.5">AWS Certified Solutions Architect – Associate</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Amazon Web Services</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-[11px] text-[var(--accent-primary)]">
+              Cloud Architecture &amp; Security
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="surface-card rounded-xl p-6 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-lg bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center font-mono text-xs font-bold">OCI</span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">Associate</span>
+              </div>
+              <h3 class="font-display font-bold text-base mb-1.5">OCI Foundations Associate</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Oracle Cloud Infrastructure</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-[11px] text-[var(--accent-primary)]">
+              OCI Core Services &amp; IAM
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="surface-card rounded-xl p-6 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center font-mono text-xs font-bold">FIN</span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">Certified</span>
+              </div>
+              <h3 class="font-display font-bold text-base mb-1.5">FinOps Certification</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Cloud Financial Operations</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-[11px] text-[var(--accent-primary)]">
+              Cost Governance &amp; Optimization
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="surface-card rounded-xl p-6 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center font-mono text-xs font-bold">MDB</span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">Developer</span>
+              </div>
+              <h3 class="font-display font-bold text-base mb-1.5">MongoDB Developer Certification</h3>
+              <p class="text-xs text-[var(--text-secondary)]">MongoDB</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-[11px] text-[var(--accent-primary)]">
+              NoSQL Data Modeling &amp; Queries
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ══════════════════════ PROFESSIONAL JOURNEY & GITHUB ══════════════════════ -->
+    <section id="journey" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
+        <!-- Journey Timeline -->
+        <div class="lg:col-span-7 reveal">
+          <div class="section-eyebrow">Growth &amp; Progression</div>
+          <h2 class="font-display font-bold text-3xl font-bold tracking-tight mb-8">Professional Journey</h2>
+
+          <div class="relative pl-8 space-y-6">
+            <div class="timeline-line" aria-hidden="true"></div>
+
+            <div class="relative">
+              <span class="absolute -left-[1.45rem] top-1.5 w-3 h-3 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+              <div class="font-mono text-xs text-[var(--accent-primary)] mb-1">Systems Engineer – Cloud · Checkout-Point Technologies</div>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Expanded into multi-cloud infrastructure operations across OCI and AWS, building custom Python/FastAPI OCI monitoring, centralized Prometheus/Grafana observability, and automated FinOps governance.
+              </p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[1.45rem] top-1.5 w-3 h-3 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"></span>
+              <div class="font-mono text-xs text-[var(--accent-secondary)] mb-1">Cloud &amp; DevOps Engineering · Abilytics Consulting Pvt Ltd</div>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Built production AWS foundations using Terraform IaC, Dockerized CI/CD pipelines with GitHub Actions, CloudWatch observability, and serverless AWS cost monitoring.
+              </p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[1.45rem] top-1.5 w-3 h-3 rounded-full bg-[var(--accent-amber)]" aria-hidden="true"></span>
+              <div class="font-mono text-xs text-[var(--accent-amber)] mb-1">Infrastructure, Scripting &amp; Full-Stack Foundations</div>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Developed strong fundamentals in Linux &amp; Windows Server administration, Python/PowerShell/Node.js scripting, relational &amp; NoSQL databases, and containerized web deployments.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Profile Integration -->
+        <div class="lg:col-span-5 reveal">
+          <div class="surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-[var(--border-subtle)]">
+              <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-[var(--text-primary)]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                </svg>
+                <div>
+                  <h3 class="font-display font-bold text-base">GitHub · @alwyn79</h3>
+                  <p id="gh-repo-count" class="font-mono text-xs text-[var(--text-muted)]">15 Public Repositories</p>
+                </div>
+              </div>
+              <span id="gh-sync-status" class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
+                Verified Profile
+              </span>
+            </div>
+
+            <div id="gh-repos-list" class="space-y-3 mb-5">
+              <a href="https://github.com/alwyn79/myTerraformProjects" target="_blank" rel="noopener noreferrer"
+                 class="elevated-card rounded-lg p-3.5 block hover:border-[var(--accent-primary-border)] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-primary)]">myTerraformProjects</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)] border border-[var(--border-subtle)]">HCL</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)]">Reusable Terraform Infrastructure as Code configurations.</p>
+              </a>
+
+              <a href="https://github.com/alwyn79/infopark-devops-scraper" target="_blank" rel="noopener noreferrer"
+                 class="elevated-card rounded-lg p-3.5 block hover:border-[var(--accent-primary-border)] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-primary)]">infopark-devops-scraper</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)] border border-[var(--border-subtle)]">JavaScript</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)]">Automated DevOps job alert scraper.</p>
+              </a>
+
+              <a href="https://github.com/alwyn79/php-watch-gitops" target="_blank" rel="noopener noreferrer"
+                 class="elevated-card rounded-lg p-3.5 block hover:border-[var(--accent-primary-border)] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-primary)]">php-watch-gitops</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)] border border-[var(--border-subtle)]">GitOps</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)]">GitOps workflow and deployment manifests.</p>
+              </a>
+            </div>
+
+            <a href="https://github.com/alwyn79" target="_blank" rel="noopener noreferrer"
+               class="btn-secondary w-full py-2.5 text-xs font-mono uppercase tracking-wider">
+              Explore GitHub Profile →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ CONTACT SECTION ══════════════════════ -->
+    <section id="contact" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 reveal">
+          <div class="section-eyebrow">Get In Touch</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-3">Let's Connect</h2>
+          <p class="text-[var(--text-secondary)] text-sm sm:text-base">
+            Open to Cloud Engineer, DevOps Engineer, Infrastructure Engineer, and FinOps Engineer opportunities.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Direct Channels -->
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <div class="surface-card rounded-xl p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono text-[var(--text-muted)] uppercase">Email</div>
+                  <a href="mailto:alwynroy79@gmail.com" class="text-sm font-medium hover:text-[var(--accent-primary)] truncate block">alwynroy79@gmail.com</a>
+                </div>
+              </div>
+              <button id="copy-email-btn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono flex-shrink-0">
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <a href="https://linkedin.com/in/alwyn-roy" target="_blank" rel="noopener noreferrer"
+               class="surface-card rounded-xl p-5 flex items-center justify-between gap-4 block">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center flex-shrink-0 font-bold text-sm">
+                  in
+                </div>
+                <div>
+                  <div class="text-xs font-mono text-[var(--text-muted)] uppercase">LinkedIn</div>
+                  <div class="text-sm font-medium">linkedin.com/in/alwyn-roy</div>
+                </div>
+              </div>
+              <span class="text-[var(--text-muted)]">→</span>
+            </a>
+
+            <a href="https://github.com/alwyn79" target="_blank" rel="noopener noreferrer"
+               class="surface-card rounded-xl p-5 flex items-center justify-between gap-4 block">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[var(--bg-elevated)] text-[var(--text-primary)] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-mono text-[var(--text-muted)] uppercase">GitHub</div>
+                  <div class="text-sm font-medium">github.com/alwyn79</div>
+                </div>
+              </div>
+              <span class="text-[var(--text-muted)]">→</span>
+            </a>
+
+            <div class="surface-card rounded-xl p-5 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-[var(--text-muted)] uppercase">Location</div>
+                <div class="text-sm font-medium">Kerala, India</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contact-form" class="surface-card rounded-2xl p-6 sm:p-8" novalidate>
+              <!-- Honeypot field for spam bots -->
+              <div class="hidden" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label for="contact-name" class="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Name *</label>
+                  <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" required />
+                  <p id="err-name" class="hidden mt-1 text-xs text-red-400" role="alert"></p>
+                </div>
+                <div>
+                  <label for="contact-email" class="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Email *</label>
+                  <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@company.com" required />
+                  <p id="err-email" class="hidden mt-1 text-xs text-red-400" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="contact-subject" class="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Subject *</label>
+                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Cloud / DevOps / FinOps Opportunity" required />
+                <p id="err-subject" class="hidden mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <div class="mb-4">
+                <label for="contact-message" class="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Message *</label>
+                <textarea id="contact-message" name="message" rows="4" class="form-input resize-y" placeholder="Tell me about the role, team, or project..." required></textarea>
+                <p id="err-message" class="hidden mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <div class="mb-6">
+                <label for="contact-human" class="block font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Spam Check: What is 3 + 4? *</label>
+                <input type="text" id="contact-human" name="human_check" inputmode="numeric" class="form-input max-w-[160px]" placeholder="Answer" required />
+                <p id="err-human" class="hidden mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn-primary px-6 py-3 text-sm w-full sm:w-auto">
+                Send Message
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <div id="contact-status" class="hidden" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ══════════════════════ FOOTER ══════════════════════ -->
-  <footer class="border-t border-white/5 py-8 px-6 lg:px-12">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-      <span class="font-mono text-xs text-muted">© 2026 Alwyn Roy · DevOps Engineer · Kochi, India</span>
-      <div class="flex gap-6">
-        <a href="mailto:alwynroy79@gmail.com"             class="font-mono text-xs text-muted hover:text-accent transition-colors">Email</a>
-        <a href="https://linkedin.com/in/alwyn-roy"       class="font-mono text-xs text-muted hover:text-accent transition-colors" target="_blank">LinkedIn</a>
-        <a href="https://github.com/alwyn79"              class="font-mono text-xs text-muted hover:text-accent transition-colors" target="_blank">GitHub</a>
-        <a href="resume.pdf" download                      class="font-mono text-xs text-muted hover:text-accent transition-colors">Resume</a>
+  <footer class="border-t border-[var(--border-subtle)] py-8 px-5 sm:px-8 lg:px-12 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
+      <span>© 2026 Alwyn Roy · Cloud, DevOps &amp; FinOps Engineer · Kerala, India</span>
+      <div class="flex items-center gap-6">
+        <a href="mailto:alwynroy79@gmail.com" class="hover:text-[var(--accent-primary)] transition-colors">Email</a>
+        <a href="https://linkedin.com/in/alwyn-roy" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-primary)] transition-colors">LinkedIn</a>
+        <a href="https://github.com/alwyn79" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-primary)] transition-colors">GitHub</a>
+        <a href="resume.pdf" download="Alwyn_Roy_Resume.pdf" class="hover:text-[var(--accent-primary)] transition-colors">Resume</a>
       </div>
     </div>
   </footer>
 
-  <!-- JS -->
-  <script>
-/* ═══════════════════════════════════════════
-   Alwyn Roy Portfolio — main.js
-═══════════════════════════════════════════ */
+  <!-- Scroll to Top Button -->
+  <button id="scroll-top-btn" type="button" aria-label="Scroll to top"
+          class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full surface-card flex items-center justify-center text-[var(--accent-primary)] hover:border-[var(--accent-primary)]">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
-'use strict';
-
-/* ── 1. NAVBAR: scroll behaviour ── */
-(function () {
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) navbar.classList.add('scrolled');
-    else navbar.classList.remove('scrolled');
-  }, { passive: true });
-})();
-
-/* ── 2. MOBILE MENU ── */
-(function () {
-  const btn   = document.getElementById('menu-btn');
-  const menu  = document.getElementById('mobile-menu');
-  const icon  = btn.querySelector('.hamburger-icon');
-  const links = document.querySelectorAll('.mobile-nav-link');
-
-  btn.addEventListener('click', () => {
-    const open = menu.classList.toggle('hidden') === false;
-    icon.classList.toggle('open', open);
-  });
-
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      icon.classList.remove('open');
-    });
-  });
-})();
-
-/* ── 3. ACTIVE NAV LINK on scroll ── */
-(function () {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.classList.toggle(
-            'active',
-            link.getAttribute('href') === '#' + entry.target.id
-          );
-        });
-      }
-    });
-  }, { threshold: 0.35 });
-
-  sections.forEach(section => observer.observe(section));
-})();
-
-/* ── 4. REVEAL on scroll ── */
-(function () {
-  const elements = document.querySelectorAll('.reveal');
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        // stagger siblings
-        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal:not(.visible)'));
-        const idx = siblings.indexOf(entry.target);
-        entry.target.style.transitionDelay = `${idx * 0.07}s`;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  elements.forEach(el => observer.observe(el));
-})();
-
-/* ── 5. METRIC COUNTER ANIMATION ── */
-(function () {
-  function animateCount(el) {
-    const target  = parseInt(el.dataset.count, 10);
-    const suffix  = el.dataset.suffix || '';
-    const duration = 1600;
-    const start   = performance.now();
-
-    function update(now) {
-      const elapsed  = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const ease     = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(target * ease) + suffix;
-      if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  }
-
-  const metricEls = document.querySelectorAll('[data-count]');
-  const observer  = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.6 });
-
-  metricEls.forEach(el => observer.observe(el));
-})();
-
-/* ── 6. CURSOR GLOW (desktop only) ── */
-(function () {
-  if (window.matchMedia('(pointer: coarse)').matches) return; // skip touch
-
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  document.body.appendChild(glow);
-
-  let mouseX = 0, mouseY = 0;
-  let glowX = 0, glowY = 0;
-
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  }, { passive: true });
-
-  function animate() {
-    glowX += (mouseX - glowX) * 0.08;
-    glowY += (mouseY - glowY) * 0.08;
-    glow.style.left = glowX + 'px';
-    glow.style.top  = glowY + 'px';
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-
-/* ── 7. SMOOTH SCROLL for anchor links ── */
-(function () {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', e => {
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (!target) return;
-      e.preventDefault();
-      const offset = 64; // navbar height
-      const top    = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
-  });
-})();
-
-/* ── 8. SKILL TAG hover ripple ── */
-(function () {
-  document.querySelectorAll('.skill-tag').forEach(tag => {
-    tag.addEventListener('mouseenter', function () {
-      this.style.transform = 'translateY(-1px)';
-    });
-    tag.addEventListener('mouseleave', function () {
-      this.style.transform = '';
-    });
-  });
-})();
-
-/* ── 9. PROJECT CARD tilt effect (desktop) ── */
-(function () {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect    = card.getBoundingClientRect();
-      const x       = e.clientX - rect.left;
-      const y       = e.clientY - rect.top;
-      const centerX = rect.width  / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -4;
-      const rotateY = ((x - centerX) / centerX) *  4;
-      card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.transition = 'transform 0.4s ease';
-    });
-    card.addEventListener('mouseenter', () => {
-      card.style.transition = 'transform 0.1s ease';
-    });
-  });
-})();
-
-/* ── 10. TYPING EFFECT on hero eyebrow ── */
-(function () {
-  const el   = document.querySelector('.hero-eyebrow-type');
-  if (!el) return;
-  const text = el.dataset.text || el.textContent;
-  el.textContent = '';
-  el.style.visibility = 'visible';
-  let i = 0;
-  function type() {
-    if (i < text.length) {
-      el.textContent += text[i++];
-      setTimeout(type, 45);
-    }
-  }
-  setTimeout(type, 800);
-})();
-
-/* ── 11. PAGE LOAD progress bar ── */
-(function () {
-  const bar = document.createElement('div');
-  Object.assign(bar.style, {
-    position: 'fixed', top: '0', left: '0',
-    height: '2px', width: '0%',
-    background: '#00e5c0',
-    zIndex: '9999',
-    transition: 'width 0.3s ease, opacity 0.4s ease'
-  });
-  document.body.appendChild(bar);
-
-  let progress = 0;
-  const interval = setInterval(() => {
-    progress += Math.random() * 20;
-    if (progress > 90) { clearInterval(interval); progress = 90; }
-    bar.style.width = progress + '%';
-  }, 150);
-
-  window.addEventListener('load', () => {
-    clearInterval(interval);
-    bar.style.width = '100%';
-    setTimeout(() => { bar.style.opacity = '0'; }, 400);
-    setTimeout(() => { bar.remove(); }, 800);
-  });
-})();
-
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
